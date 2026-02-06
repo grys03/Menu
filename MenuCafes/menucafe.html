@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú de Cafés</title>
+  <style>
+    body {
+      font-family: "Bodoni MT Black", sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header fijo */
+    header {
+      background-color: rgb(111, 78, 55);
+      color: white;
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .menu, .category {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+      flex: 1;
+      align-items: flex-start;
+    }
+
+    /* Centrar cards y dar espacio */
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    .card {
+      background-color: rgb(224, 176, 70);
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      overflow: hidden;
+      width: 220px;
+      height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+      color: #4b2e05;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #555;
+      padding: 0 10px;
+    }
+
+    .btn {
+      margin-top: auto;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background-color: #4b2e05;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background-color: #6b4423;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Footer fijo */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: rgb(111, 78, 55);
+      color: white;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      position: sticky;
+      bottom: 0;
+      z-index: 100;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        width: 90%;
+        height: auto;
+      }
+      .card img {
+        height: 140px;
+      }
+    }
+
+    /* Botón Home */
+    #homeBtn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      width: 40px;
+      height: 40px;
+      background-color: #4b2e05;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 200;
+      display: none; /* solo aparece dentro de categorías */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    #homeBtn:hover {
+      background-color: #6b4423;
+    }
+
+    #homeBtn svg {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<header>Chris Coffee´s</header>
+
+<!-- Botón home con ícono SVG moderno -->
+<button id="homeBtn" onclick="backToMenu()" aria-label="Menú principal" title="Menú principal">
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10.5z" fill="currentColor" opacity="0.95"/>
+    <path d="M9 21V13h6v8" stroke="rgba(255,255,255,0.95)" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<!-- MENÚ PRINCIPAL -->
+<div id="mainMenu" class="menu">
+  <div class="card" onclick="openCategory('frios')">
+    <img src="c:/Users/pc/Pictures/imagenes cafes/images.jpg" alt="Cafés Fríos">
+    <h3>Cafés Fríos</h3>
+  </div>
+
+  <div class="card" onclick="openCategory('calientes')">
+    <img src="c:\Users\pc\Downloads\3-13.jpg" alt="Cafés Calientes">
+    <h3>Cafés Calientes</h3>
+  </div>
+
+  <div class="card" onclick="openCategory('licor')">
+    <img src="c:/Users/pc/Pictures/imagenes cafes/scoolinary-cocteles-con-cafe.jpg" alt="Cafés con Licor">
+    <h3>Cafés con Licor</h3>
+  </div>
+</div>
+
+<!-- Cafés Fríos -->
+<div id="frios" class="category hidden">
+  <h2 style="text-align:center; color:#4b2e05;">Cafés Fríos</h2>
+  <div class="cards-container">
+    <div class="card" data-video="https://www.instagram.com/reel/DLLuiwbN32o/?igsh=MW83aTJ4eWN6MDc5">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\Captura de pantalla (4).png" alt="Mocha Frío">
+      <h3>Espresso Salado de Chocolate Caramelizado</h3>
+      <p>Café frío con chocolate y crema batida.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+
+    <div class="card" data-video="https://www.instagram.com/reel/DLP0oV0Ic9D/?igsh=dzRyYmhycWZ3MHhh">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\LatteLecheCondensada.jpg" alt="Latte de Leche Condensada">
+      <h3>Latte de Leche Condensada</h3>
+      <p>Café reposado en frío por 12 horas, sabor intenso.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+
+    <div class="card" data-video="https://www.instagram.com/reel/DHTi-91Sn0M/?igsh=eDU0aHgyZzJoODV6">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\cAFEfOAMY.jpg" alt="CafeFoamy">
+      <h3>Foamy Coffee</h3>
+      <p>Café caliente, Shot de Espresso, Cubos de Hielo, Miel y Leche.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+
+    <div class="card" data-video="https://www.instagram.com/reel/DM0FSFBxQNg/?igsh=cnRrNWNxc3o3dzZz">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\CafeNutella.jpg" alt="Latte de Nutella">
+      <h3>Latte de Nutella</h3>
+      <p>Cafe, Nutella, Leche evaporada, Leche y Hielo.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+
+    <div class="card" data-video="https://www.instagram.com/reel/DLkfBfkyfLN/?igsh=MWNxamN4OXRjbHNyMw%3D%3D">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\FrozenCaramel.jpg" alt="FrozenCaramel">
+      <h3>Frozen Caramel Cappuccino</h3>
+      <p>Cafe, Caramelo, Hielo ,Leche, Leche condensada.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+
+    <div class="card" data-video="https://www.instagram.com/reel/DG04xIkR-av/?igsh=MTlodjFyYmgxMm9wZw%3D%3D">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\descarga.jpg" alt="Cold Brew">
+      <h3>Milkshake Café</h3>
+      <p>Café, Leche, Galletas Vainilla, Helado Vainilla y Crema batida.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+
+    <div class="card" data-video="https://www.instagram.com/reel/DJAcXTot9RA/?igsh=ejdieDBubnRhb21i">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\Affogato.jpg" alt="Affogato">
+      <h3>Affogato de Caramelo</h3>
+      <p>Café, Hielo, Helado y Leche.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+
+    <div class="card" data-video="https://www.instagram.com/reel/DGBj6Z2MLUS/?igsh=MTBxNWd6aW1nMXk2Yg%3D%3D">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\descarga (2).jpg" alt="Cold Brew">
+      <h3>Chocolate Frappuccino</h3>
+      <p>Café, Hielo, Leche y Nutella.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+
+    <div class="card" data-video="https://www.instagram.com/reel/DLmDv3hRAEs/?igsh=Z2xxZWp3YWJheHhr">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\BlackCoffee.jpg" alt="BlackCoffee">
+      <h3>Black Honey</h3>
+      <p>Café, Miel, Agua, Hielo y Leche espumada.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+  </div>
+  <center><button class="btn" onclick="backToMenu()">Volver al menú principal</button></center>
+</div>
+
+<!-- Cafés Calientes -->
+<div id="calientes" class="category hidden">
+  <h2 style="text-align:center; color:#4b2e05;">Cafés Calientes</h2>
+  <div class="cards-container">
+    <div class="card" data-video="https://www.instagram.com/reel/DP46jWHkb8p/">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\images1.jpg" alt="Café Latte">
+      <h3>Café Latte</h3>
+      <p>Espresso, Leche evaporizada y Leche espumada.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+    <div class="card" data-video="https://www.instagram.com/reel/DKKgzBqxcDq/">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\images2.jpg" alt="Capuccino">
+      <h3>Capuccino</h3>
+      <p>Cafe espresso y Leche espumada.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+  </div>
+  <center><button class="btn" onclick="backToMenu()">Volver al menú principal</button></center>
+</div>
+
+<!-- Cafés con Licor -->
+<div id="licor" class="category hidden">
+  <h2 style="text-align:center; color:#4b2e05;">Cafés con Licor</h2>
+  <div class="cards-container">
+    <div class="card" data-video="https://www.instagram.com/reel/DMnphtAMuLt/?igsh=MThhbTc0M2YxcXhxZw%3D%3D">
+      <img src="c:\Users\pc\Pictures\imagenes cafes\EspressoMartini.jpg" alt="espresso martini">
+      <h3>Espresso Martini Oreo</h3>
+      <p>Café con Vodka, Espresso, Licor de Café y Helado de Oreo.</p>
+      <a href="#" class="btn" onclick="openVideo(this)">Ver preparación</a>
+    </div>
+  </div>
+  <center><button class="btn" onclick="backToMenu()">Volver al menú principal</button></center>
+</div>
+
+<footer>| Solo buen sabor | </footer>
+
+<script>
+function openCategory(id) {
+  document.getElementById('mainMenu').classList.add('hidden');
+  document.getElementById(id).classList.remove('hidden');
+  document.getElementById('homeBtn').style.display = 'block'; // Mostrar botón Home
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToMenu() {
+  document.querySelectorAll('.category').forEach(c => c.classList.add('hidden'));
+  document.getElementById('mainMenu').classList.remove('hidden');
+  document.getElementById('homeBtn').style.display = 'none'; // Ocultar botón Home
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openVideo(button) {
+  const card = button.parentElement;
+  const videoLink = card.getAttribute('data-video');
+  if(videoLink) {
+    window.open(videoLink, "_blank");
+  } else {
+    alert("No se ha asignado un video para este café.");
+  }
+}
+</script>
+</body>
+</html>
